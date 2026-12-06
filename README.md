@@ -48,3 +48,9 @@ bundle exec jekyll serve
 ```
 
 Open [the local site](http://localhost:4000). Edit `title` and `description` in `_config.yml` to change the site title and home page subtitle.
+
+## Private write/edit links
+
+Open any page with `?author=on` (e.g. `https://lsawadsky.github.io/?author=on`) once in each browser you write from.
+The header then shows `write` (or `new project` under Projects) and, on posts, projects and About, an `edit` link that
+opens the right page in Pages CMS. Visitors never see them. `?author=off` hides them again.

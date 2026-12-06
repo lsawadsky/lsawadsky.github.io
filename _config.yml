@@ -3,6 +3,8 @@ description: Notes and writing.
 url: https://lsawadsky.github.io
 baseurl: ""
 lang: en
+cms_url: https://app.pagescms.org
+github_repo: lsawadsky/lsawadsky.github.io
 theme: null
 permalink: /:year/:slug/
 markdown: kramdown

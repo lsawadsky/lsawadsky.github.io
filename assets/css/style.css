@@ -271,3 +271,13 @@ footer {
   margin-top: 4rem;
   font-size: 0.8125rem;
 }
+
+.header-tools {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+}
+
+.header-tools [hidden] {
+  display: none;
+}

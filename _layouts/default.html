@@ -38,6 +38,16 @@
           system.addEventListener("change", update);
           update();
           button.hidden = false;
+
+          // Author links: visit any page with ?author=on (or ?author=off) once per browser.
+          try {
+            const flag = new URLSearchParams(location.search).get("author");
+            if (flag === "on") localStorage.setItem("author", "1");
+            if (flag === "off") localStorage.removeItem("author");
+            if (localStorage.getItem("author") === "1") {
+              document.querySelectorAll(".author-only").forEach((el) => (el.hidden = false));
+            }
+          } catch {}
         });
       })();
     </script>
@@ -54,7 +64,24 @@
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
       </nav>
-      <button id="theme-toggle" type="button" hidden>dark</button>
+      <span class="header-tools">
+        {%- assign cms = site.cms_url | append: '/github/' | append: site.github_repo | append: '/main' -%}
+        {%- if url_prefix == '/projects/' -%}
+          {%- assign write_url = cms | append: '/collection/projects/new' -%}
+          {%- assign write_label = 'new project' -%}
+        {%- else -%}
+          {%- assign write_url = cms | append: '/collection/posts/new' -%}
+          {%- assign write_label = 'write' -%}
+        {%- endif -%}
+        {%- if page.collection == 'posts' or page.collection == 'projects' -%}
+          {%- assign edit_url = cms | append: '/collection/' | append: page.collection | append: '/entry/' | append: page.path -%}
+        {%- elsif page.path == 'about.md' -%}
+          {%- assign edit_url = cms | append: '/file/about' -%}
+        {%- endif %}
+        {% if edit_url %}<a class="author-only" href="{{ edit_url }}" hidden>edit</a>{% endif %}
+        <a class="author-only" href="{{ write_url }}" hidden>{{ write_label }}</a>
+        <button id="theme-toggle" type="button" hidden>dark</button>
+      </span>
     </header>
     <main>
       {{ content }}
