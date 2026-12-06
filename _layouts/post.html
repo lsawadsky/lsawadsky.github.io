@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article>
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y-%m-%d' }}</time>
+      {%- assign words = content | strip_html | number_of_words -%}
+      {%- if words > 0 %}
+        <span>· {{ words | plus: 199 | divided_by: 200 }} min read</span>
+      {%- endif %}
+    </p>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>
+<p class="post-back"><a href="{{ '/' | relative_url }}">← all posts</a></p>

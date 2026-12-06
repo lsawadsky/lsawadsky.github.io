@@ -1,0 +1,27 @@
+title: lars
+description: Notes and writing.
+url: https://lsawadsky.github.io
+baseurl: ""
+lang: en
+theme: null
+permalink: /:year/:slug/
+markdown: kramdown
+highlighter: rouge
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - .pages.yml
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor/
