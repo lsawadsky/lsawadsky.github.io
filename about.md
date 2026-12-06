@@ -1,6 +1,6 @@
 ---
 layout: page
-title: About
 permalink: /about/
+title: About
 ---
-I’m Lars. This is where I keep notes and write about things I’m working on and learning.
+I'm Lars Sawadsky, currently a first-year engineering student.
