@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{%- assign status = page.status | default: 'active' -%}
+{%- assign update_count = page.updates.size | default: 0 -%}
+<article>
+  <header>
+    <h1>{{ page.title | escape }}</h1>
+    <p class="post-meta">
+      {%- if page.started -%}
+        started <time datetime="{{ page.started | date_to_xmlschema }}">{{ page.started | date: '%Y-%m-%d' }}</time>
+        <span>· {{ status | escape }}</span>
+      {%- else -%}
+        {{ status | escape }}
+      {%- endif -%}
+      <span>· {% if update_count == 1 %}1 update{% else %}{{ update_count }} updates{% endif %}</span>
+    </p>
+    {%- if page.summary and page.summary != "" -%}
+      <p class="description">{{ page.summary | escape }}</p>
+    {%- endif -%}
+  </header>
+  {%- assign trimmed_content = content | strip -%}
+  {%- if trimmed_content != "" -%}
+    <div class="prose">
+      {{ content }}
+    </div>
+  {%- endif -%}
+  {%- if page.updates and page.updates.size > 0 -%}
+    <section class="updates" aria-label="Updates">
+      {%- for update in page.updates reversed -%}
+        {%- assign update_date = update.date | date: '%Y-%m-%d' -%}
+        {%- if update_date != "" -%}
+          {%- assign update_id = 'update-' | append: update_date | append: '-' | append: forloop.rindex -%}
+        {%- else -%}
+          {%- assign update_id = 'update-' | append: forloop.rindex -%}
+        {%- endif -%}
+        <article class="update" id="{{ update_id }}">
+          <p class="update-date">
+            <a href="#{{ update_id }}">
+              {%- if update_date != "" -%}
+                <time datetime="{{ update.date | date_to_xmlschema }}">{{ update_date }}</time>
+              {%- else -%}
+                <time>#{{ forloop.rindex }}</time>
+              {%- endif -%}
+            </a>
+          </p>
+          <div class="prose">
+            {{ update.body | markdownify }}
+          </div>
+        </article>
+      {%- endfor -%}
+    </section>
+  {%- endif -%}
+</article>
+<p class="post-back"><a href="{{ '/projects/' | relative_url }}">← all projects</a></p>

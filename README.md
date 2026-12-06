@@ -18,6 +18,26 @@ published: true
 Write the post here.
 ```
 
+## Projects
+
+1. In [Pages CMS](https://app.pagescms.org), choose **Projects → Add** to create a project. To post an update, open the project and add an item to **Updates**.
+2. To edit locally, create `_projects/slug.md` with front matter and append entries to `updates`:
+
+```markdown
+---
+title: Example project
+summary: One line about what it is.
+status: active        # active | paused | done
+started: 2026-12-06
+updates:              # append new updates here
+  - date: 2026-12-06
+    body: |
+      Markdown text of the update.
+---
+
+Optional longer intro.
+```
+
 ## Preview locally
 
 With Ruby and Bundler installed, run:

@@ -48,7 +48,9 @@
   <body>
     <header class="site-header">
       <nav aria-label="Main navigation">
+        {%- assign url_prefix = page.url | slice: 0, 10 -%}
         <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Posts</a>
+        <a href="{{ '/projects/' | relative_url }}"{% if url_prefix == '/projects/' %} aria-current="page"{% endif %}>Projects</a>
         <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
       </nav>

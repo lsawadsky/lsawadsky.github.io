@@ -224,6 +224,44 @@ hr {
   font-size: 0.875rem;
 }
 
+.updates {
+  margin-top: 2.5rem;
+}
+
+.update {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--rule);
+}
+
+.update + .update {
+  margin-top: 2rem;
+}
+
+.update-date {
+  margin: 0;
+}
+
+.update-date a {
+  text-decoration: none;
+}
+
+.update-date a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--underline);
+}
+
+.update .prose {
+  margin-top: 0.5rem;
+}
+
+.update .prose > :first-child {
+  margin-top: 0;
+}
+
+.update .prose > :last-child {
+  margin-bottom: 0;
+}
+
 .post-back {
   margin-top: 2.5rem;
   font-size: 0.875rem;

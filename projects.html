@@ -1,0 +1,48 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+---
+<h1>{{ page.title | escape }}</h1>
+
+{%- if site.projects.size > 0 -%}
+  {%- capture project_entries -%}
+    {%- for project in site.projects -%}
+      {%- assign last_date = project.started | date: '%Y-%m-%d' | default: '0000-00-00' -%}
+      {%- if project.updates and project.updates.size > 0 -%}
+        {%- for update in project.updates -%}
+          {%- assign u_date = update.date | date: '%Y-%m-%d' -%}
+          {%- if u_date > last_date -%}
+            {%- assign last_date = u_date -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+      {{- last_date }}|{{ project.url -}}
+      {%- unless forloop.last %}:::{% endunless -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- assign sorted_entries = project_entries | split: ":::" | sort | reverse -%}
+  <ul class="posts" role="list">
+    {%- for entry in sorted_entries -%}
+      {%- assign parts = entry | split: "|" -%}
+      {%- assign last_date = parts[0] -%}
+      {%- assign project_url = parts[1] -%}
+      {%- assign project = site.projects | where: "url", project_url | first -%}
+      {%- if project -%}
+        <li>
+          {%- if last_date != "0000-00-00" -%}
+            <time datetime="{{ last_date | date_to_xmlschema }}">{{ last_date }}</time>
+          {%- else -%}
+            <time></time>
+          {%- endif -%}
+          <span>
+            <a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a>
+            {%- if project.status and project.status != "active" %} <span class="muted">· {{ project.status | escape }}</span>{% endif -%}
+          </span>
+        </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+  <p class="posts muted">Nothing here yet.</p>
+{%- endif -%}
